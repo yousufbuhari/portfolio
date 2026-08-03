@@ -17,7 +17,7 @@ export const Sidebar = ({ sections, activeSection, onNavClick, mobileOpen, onMob
   return (
     <>
       <aside
-        className="hidden md:flex flex-col sticky top-0 flex-shrink-0 border-r border-border dark:border-dark-border bg-bg dark:bg-dark-bg transition-colors duration-200"
+        className="hidden md:flex flex-col sticky top-0 flex-shrink-0 border-r border-border dark:border-dark-border bg-bg dark:bg-dark-bg transition-colors duration-200 rounded-r-2xl"
         style={{
           width: "var(--sidebar-width)",
           height: "calc(100vh - var(--topbar-height))",
@@ -29,23 +29,27 @@ export const Sidebar = ({ sections, activeSection, onNavClick, mobileOpen, onMob
       </aside>
 
       <div 
-        className={`fixed inset-0 z-[10001] flex justify-start md:hidden pointer-events-none transition-all duration-500 backdrop-blur-sm bg-slate-900/20 dark:bg-black/40 ${mobileOpen ? "opacity-100 visible" : "opacity-0 invisible"}`}
+        className={`fixed inset-0 z-[10001] flex justify-start md:hidden pointer-events-none transition-all duration-500 ${mobileOpen ? "visible" : "invisible"}`}
         aria-hidden={!mobileOpen}
-        onClick={onMobileClose}
       >
         <div 
-          className={`w-[240px] max-w-[70vw] h-full flex flex-col bg-bg-card dark:bg-dark-card shadow-[8px_0_30px_rgba(0,0,0,0.12)] pointer-events-auto transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
+          className={`absolute inset-0 backdrop-blur-sm bg-slate-900/20 dark:bg-black/40 pointer-events-auto ${mobileOpen ? "block" : "hidden"}`}
+          onClick={onMobileClose}
+        />
+
+        <div 
+          className={`relative w-[240px] max-w-[70vw] h-full flex flex-col bg-bg-card dark:bg-dark-card shadow-[8px_0_30px_rgba(0,0,0,0.12)] pointer-events-auto transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-r-2xl ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex items-center justify-between p-4 px-5 border-b border-border dark:border-dark-border">
             <div className="flex items-center gap-1.5">
-              {/* <div className="flex items-center text-accent">
+              <div className="flex items-center text-accent">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                   <path d="m18 16 4-4-4-4" />
                   <path d="m6 8-4 4 4 4" />
                   <path d="m14.5 4-5 16" />
                 </svg>
-              </div> */}
+              </div>
               <span className="font-bold text-[20px] tracking-wide text-text-primary dark:text-dark-text-primary">
                 YB<span className="text-accent">.</span>
               </span>
@@ -60,7 +64,7 @@ export const Sidebar = ({ sections, activeSection, onNavClick, mobileOpen, onMob
             </div>
           </div>
           
-          <div className="px-5 py-6 flex-1 overflow-y-auto">            
+          <div className="px-5 py-6 flex-1 overflow-y-auto no-scrollbar">            
             <div className="flex flex-col gap-2">
               {sections.map(({ id, label }) => {
                 const isActive = activeSection === id;
@@ -98,17 +102,9 @@ export const Sidebar = ({ sections, activeSection, onNavClick, mobileOpen, onMob
 };
 
 const SidebarContent = ({ sections, activeSection, onNavClick }) => {
-  const [mounted, setMounted] = useState(false);
-  
-  useEffect(() => {
-    // Small delay to ensure the animation is visible on initial load
-    const timer = setTimeout(() => setMounted(true), 50);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
-    <nav className="flex flex-col px-4 py-8 gap-1.5 overflow-x-hidden" role="navigation">
-      {sections.map(({ id, label }, index) => {
+    <nav className="flex flex-col px-4 py-8 gap-1.5 overflow-y-auto overflow-x-hidden no-scrollbar" role="navigation">
+      {sections.map(({ id, label }) => {
         const isActive = activeSection === id;
         return (
           <a
@@ -119,8 +115,7 @@ const SidebarContent = ({ sections, activeSection, onNavClick }) => {
               ${isActive
                 ? "text-text-primary dark:text-dark-text-primary font-medium"
                 : "text-text-secondary dark:text-dark-text-secondary hover:text-text-primary dark:hover:text-dark-text-primary"
-              } ${mounted ? "translate-x-0 opacity-100" : "-translate-x-4 opacity-0"}`}
-            style={{ transitionDelay: mounted ? `${index * 50 + 50}ms` : '0ms' }}
+              }`}
             aria-current={isActive ? "page" : undefined}
           >
             <div className="flex items-center">

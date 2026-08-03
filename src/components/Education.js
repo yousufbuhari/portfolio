@@ -13,9 +13,9 @@ const CodeIcon = () => (
 );
 
 const CapIcon = () => (
-  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-    <path strokeLinecap="round" strokeLinejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0112 20.055a11.952 11.952 0 01-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+  <svg className="w-[1.10rem] h-[1.10rem]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+    <path d="M6 12v5c3 3 9 3 12 0v-5" />
   </svg>
 );
 
@@ -58,7 +58,7 @@ const EDUCATION = [
   },
   {
     date: "Aug 2019 – May 2023",
-    title: "B.E Mechanical Engineering",
+    title: "B.E. Mechanical Engineering",
     institution: "PSNACET, Dindigul",
     IconComponent: CapIcon,
     colorTheme: {

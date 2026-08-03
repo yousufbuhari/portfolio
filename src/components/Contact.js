@@ -5,12 +5,15 @@ import emailjs from "@emailjs/browser";
 
 /* ── Toast (pure React) ──────────────────────────────────────── */
 const Toast = ({ message, type, onClose }) => {
+  const [mounted, setMounted] = useState(false);
   const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setExiting(true), 1700);
-    const t2 = setTimeout(() => onClose(), 2000);
+    const t0 = setTimeout(() => setMounted(true), 10);
+    const t1 = setTimeout(() => setExiting(true), 3000);
+    const t2 = setTimeout(() => onClose(), 3300);
     return () => {
+      clearTimeout(t0);
       clearTimeout(t1);
       clearTimeout(t2);
     };
@@ -21,8 +24,8 @@ const Toast = ({ message, type, onClose }) => {
     <div
       role="alert"
       aria-live="polite"
-      className={`${exiting ? "opacity-0 scale-95" : "opacity-100 scale-100"}
-        transition-all duration-300 ease-in-out
+      className={`${!mounted || exiting ? "opacity-0 scale-95 translate-y-2" : "opacity-100 scale-100 translate-y-0"}
+        transition-all duration-300 ease-out
         flex items-center justify-start px-4 py-3 rounded-xl border w-full
         text-sm font-medium
         ${type === "success"
@@ -31,6 +34,26 @@ const Toast = ({ message, type, onClose }) => {
         }`}
     >
       {message}
+    </div>
+  );
+};
+
+const FieldError = ({ error }) => {
+  const [displayError, setDisplayError] = useState(error);
+
+  useEffect(() => {
+    if (error) setDisplayError(error);
+  }, [error]);
+
+  return (
+    <div
+      className={`grid transition-all duration-300 ease-in-out ${
+        error ? "grid-rows-[1fr] opacity-100 mt-1.5" : "grid-rows-[0fr] opacity-0 mt-0"
+      }`}
+    >
+      <div className="overflow-hidden">
+        <p className="text-xs text-red-500 pl-1">{displayError}</p>
+      </div>
     </div>
   );
 };
@@ -45,6 +68,13 @@ export const Contact = ({ sections, onNavClick }) => {
   const [submitting, setSub] = useState(false);
   const [toast, setToast] = useState(null);
   const toastKey = { current: 0 };
+
+  useEffect(() => {
+    if (Object.keys(errors).length > 0) {
+      const timer = setTimeout(() => setErrors({}), 2000);
+      return () => clearTimeout(timer);
+    }
+  }, [errors]);
 
   const update = (field, val) => {
     setForm((p) => ({ ...p, [field]: val }));
@@ -133,9 +163,7 @@ export const Contact = ({ sections, onNavClick }) => {
                   : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 focus:bg-white dark:focus:bg-white/10 focus:border-accent dark:focus:border-accent'
               }`}
             />
-            {errors.name && (
-              <p className="text-xs text-red-500 mt-1.5 pl-1">{errors.name}</p>
-            )}
+            <FieldError error={errors.name} />
           </div>
 
           <div className="relative">
@@ -155,9 +183,7 @@ export const Contact = ({ sections, onNavClick }) => {
                   : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 focus:bg-white dark:focus:bg-white/10 focus:border-accent dark:focus:border-accent'
               }`}
             />
-            {errors.email && (
-              <p className="text-xs text-red-500 mt-1.5 pl-1">{errors.email}</p>
-            )}
+            <FieldError error={errors.email} />
           </div>
 
           <div className="relative">
@@ -177,9 +203,7 @@ export const Contact = ({ sections, onNavClick }) => {
                   : 'border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 focus:bg-white dark:focus:bg-white/10 focus:border-accent dark:focus:border-accent'
               }`}
             />
-            {errors.message && (
-              <p className="text-xs text-red-500 mt-1.5 pl-1">{errors.message}</p>
-            )}
+            <FieldError error={errors.message} />
           </div>
 
           <div className="pt-2 flex flex-col gap-4">

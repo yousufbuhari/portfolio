@@ -31,7 +31,7 @@ export const Banner = ({ sections, onNavClick }) => {
           <span className="font-semibold text-slate-900 dark:text-slate-100">Kotlin</span>,{" "}
           <span className="font-semibold text-slate-900 dark:text-slate-100">React</span>, and zero-byte memory leaks. 
           With 2+ years of battle-tested experience building scalable Android apps and snappy web interfaces, 
-          I specialize in turning <em className="italic font-medium text-slate-900 dark:text-slate-100">"it works on my machine"</em> into{" "}
+          I specialize in turning <strong className="text-slate-900 dark:text-slate-100 font-semibold">"it works on my machine"</strong> into{" "}
           <strong className="text-slate-900 dark:text-slate-100 font-semibold">"it works flawlessly for thousands of users."</strong>
         </p>
 

@@ -66,13 +66,13 @@ export const TopBar = ({ onMenuToggle, onNavClick, theme, onToggleTheme }) => {
         className="hidden md:flex items-center gap-1.5 cursor-pointer group transition-opacity"
         aria-label="Home"
       >
-        {/* <div className="flex items-center text-accent">
+        <div className="flex items-center text-accent">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <path d="m18 16 4-4-4-4" />
             <path d="m6 8-4 4 4 4" />
             <path d="m14.5 4-5 16" />
           </svg>
-        </div> */}
+        </div>
 
         <span className="font-bold text-[20px] tracking-wide text-text-primary dark:text-dark-text-primary">
           YB<span className="text-accent">.</span>
