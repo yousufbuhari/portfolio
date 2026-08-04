@@ -182,7 +182,7 @@ function App() {
 
         {/* ── Main content panel */}
         <main className="flex-1 min-w-0 flex flex-col justify-between">
-          <div className="flex-1">
+          <div className="flex-1 animate-subtle-fade origin-top" key={activeSection}>
             {activeSection === "home" && <Banner sections={SECTIONS} onNavClick={switchSection} />}
             {activeSection === "aboutme" && <AboutMe sections={SECTIONS} onNavClick={switchSection} />}
             {activeSection === "projects" && <Projects sections={SECTIONS} onNavClick={switchSection} />}

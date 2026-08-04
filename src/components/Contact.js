@@ -154,7 +154,7 @@ export const Contact = ({ sections, onNavClick }) => {
               id="contact-name"
               type="text"
               value={form.name}
-              placeholder="Your name"
+              placeholder="Let's start with your name"
               onChange={(e) => update("name", e.target.value)}
               required
               className={`block w-full border-2 px-4 py-3 !rounded-xl text-sm outline-none focus:outline-none focus-visible:outline-none transition-all duration-200 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:ring-0 ${
@@ -174,7 +174,7 @@ export const Contact = ({ sections, onNavClick }) => {
               id="contact-email"
               type="email"
               value={form.email}
-              placeholder="Where can I reach you back?"
+              placeholder="Where should I send my reply?"
               onChange={(e) => update("email", e.target.value)}
               required
               className={`block w-full border-2 px-4 py-3 !rounded-xl text-sm outline-none focus:outline-none focus-visible:outline-none transition-all duration-200 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:ring-0 ${
@@ -194,7 +194,7 @@ export const Contact = ({ sections, onNavClick }) => {
               id="contact-message"
               rows={4}
               value={form.message}
-              placeholder="What's on your mind?"
+              placeholder="Say hello, pitch an idea, ask a question, or send a meme. I'm listening!"
               onChange={(e) => update("message", e.target.value)}
               required
               className={`block w-full border-2 px-4 py-3 !rounded-xl text-sm outline-none focus:outline-none focus-visible:outline-none transition-all duration-200 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 resize-none focus:ring-0 ${
@@ -221,7 +221,14 @@ export const Contact = ({ sections, onNavClick }) => {
                   <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
                   <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" style={{ animationDelay: '300ms' }}></span>
                 </span>
-              ) : "Send Message"}
+              ) : (
+                <span className="flex items-center justify-center gap-2">
+                  <svg className="w-4 h-4 transform rotate-45 -mt-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                  </svg>
+                  Send Message
+                </span>
+              )}
             </button>
             {toast && (
               <Toast

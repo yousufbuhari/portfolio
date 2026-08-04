@@ -186,7 +186,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
  */
 const ProjectDetailView = ({ project, onBack }) => {
   return (
-    <div className="space-y-6 w-full">
+    <div className="space-y-6 w-full animate-subtle-fade origin-top">
       <button
         onClick={onBack}
         className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors mb-2"
@@ -327,6 +327,7 @@ export const Projects = ({ sections, onNavClick }) => {
   const handleSelectProject = (project) => {
     window.history.pushState({ projectId: project.id }, "", window.location.href);
     setSelectedProject(project);
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   const handleBack = () => {
@@ -354,7 +355,7 @@ export const Projects = ({ sections, onNavClick }) => {
           onBack={handleBack}
         />
       ) : (
-        <div ref={headRef} className={`reveal ${headVisible ? "visible" : ""} w-full`}>
+        <div ref={headRef} className="animate-subtle-fade origin-top w-full">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {PROJECTS.map((project, i) => (
               <ProjectCard

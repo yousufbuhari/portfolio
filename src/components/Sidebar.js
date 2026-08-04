@@ -41,7 +41,7 @@ export const Sidebar = ({ sections, activeSection, onNavClick, mobileOpen, onMob
           className={`relative w-[240px] max-w-[70vw] h-full flex flex-col bg-bg-card dark:bg-dark-card shadow-[8px_0_30px_rgba(0,0,0,0.12)] pointer-events-auto transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] rounded-r-2xl ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
           onClick={(e) => e.stopPropagation()}
         >
-          <div className="flex items-center justify-between p-4 px-5 border-b border-border dark:border-dark-border">
+          <div className="flex items-center justify-between px-5 border-b border-border dark:border-dark-border h-[var(--topbar-height)]">
             <div className="flex items-center gap-1.5">
               <div className="flex items-center text-accent">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -57,7 +57,7 @@ export const Sidebar = ({ sections, activeSection, onNavClick, mobileOpen, onMob
             
             <div className="flex items-center gap-2.5">
               <button onClick={onMobileClose} className="w-6 h-6 flex items-center justify-center text-text-secondary dark:text-dark-text-secondary hover:text-text-primary dark:hover:text-dark-text-primary transition-colors">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <svg className="w-[1.15rem] h-[1.15rem]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
                 </svg>
               </button>

@@ -72,6 +72,15 @@ module.exports = {
       screens: {
         xs: "480px",
       },
+      keyframes: {
+        'subtle-fade': {
+          '0%': { opacity: '0', transform: 'translateY(10px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        }
+      },
+      animation: {
+        'subtle-fade': 'subtle-fade 0.4s ease-out forwards',
+      },
     },
   },
   plugins: [],
