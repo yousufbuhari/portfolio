@@ -303,7 +303,7 @@ const ProjectDetailView = ({ project, onBack }) => {
  */
 export const Projects = ({ sections, onNavClick }) => {
   const [selectedProject, setSelectedProject] = useState(null);
-  const { ref: headRef, isVisible: headVisible } = useInView();
+  const { ref: headRef } = useInView();
 
   useEffect(() => {
     const handlePopState = (e) => {
