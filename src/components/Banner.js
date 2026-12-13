@@ -21,16 +21,18 @@ export const Banner = ({ sections, onNavClick }) => {
     <SectionShell
       id="home"
       title="Yousuf Buhari K M"
-      subtitle="Android & Web Developer • Traded gears for Git!"
+      subtitle="Android Developer • Traded gears for Git!"
       sections={sections}
       onNavClick={onNavClick}
     >
       <div ref={ref} className="hero-fade w-full space-y-6">
         <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
-          Hey! I'm a software developer from a mechanical engineering background who swapped torque, gears, and thermal dynamics for{" "}
-          <span className="font-semibold text-slate-900 dark:text-slate-100">Kotlin</span>,{" "}
-          <span className="font-semibold text-slate-900 dark:text-slate-100">React</span>, and zero-byte memory leaks. 
-          With 2+ years of battle-tested experience building scalable Android apps and snappy web interfaces, 
+          Hey! I'm an Android developer from a mechanical engineering background who swapped torque, gears, and thermal dynamics for{" "}
+            <span className="font-semibold text-slate-900 dark:text-slate-100">Kotlin</span> and{" "}
+            <span className="font-semibold text-slate-900 dark:text-slate-100">Jetpack Compose</span> — alongside{" "}
+            <span className="font-semibold text-slate-900 dark:text-slate-100">React</span> and{" "}
+            <span className="font-semibold text-slate-900 dark:text-slate-100">Shopify (Liquid)</span>. 
+          With nearly 3 years of battle-tested experience shipping production Android apps, responsive web interfaces, and custom e-commerce storefronts,
           I specialize in turning <strong className="text-slate-900 dark:text-slate-100 font-semibold">"it works on my machine"</strong> into{" "}
           <strong className="text-slate-900 dark:text-slate-100 font-semibold">"it works flawlessly for thousands of users."</strong>
         </p>
@@ -39,13 +41,13 @@ export const Banner = ({ sections, onNavClick }) => {
           <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700/60 flex flex-col items-start hover:border-accent/50 transition-colors">
             <span className="text-xl mb-1">🚀</span>
             <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Experience</span>
-            <span className="text-sm font-bold text-slate-800 dark:text-slate-200">2+ Years</span>
+            <span className="text-sm font-bold text-slate-800 dark:text-slate-200">3 Years</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700/60 flex flex-col items-start hover:border-accent/50 transition-colors">
             <span className="text-xl mb-1">🛠️</span>
             <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Projects Built</span>
-            <span className="text-sm font-bold text-slate-800 dark:text-slate-200">2+ Projects</span>
+            <span className="text-sm font-bold text-slate-800 dark:text-slate-200">5+ Projects</span>
           </div>
 
           <div className="p-3.5 rounded-xl bg-slate-100 dark:bg-zinc-800/60 border border-slate-200 dark:border-zinc-700/60 flex flex-col items-start hover:border-accent/50 transition-colors">
@@ -64,7 +66,7 @@ export const Banner = ({ sections, onNavClick }) => {
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a
-            href="https://drive.google.com/file/d/1Upt5aMq5UM30MR1wSaZwdh4-6PkGQhqg/view?usp=sharing"
+            href="https://drive.google.com/file/d/1IVqPzTmsnx4_gAb1_lXOv-8jgcsc-ejq/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
             id="hero-resume-btn"

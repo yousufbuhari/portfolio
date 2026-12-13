@@ -4,6 +4,8 @@ import { useInView } from "../hooks/useInView";
 import appLogo1 from "../assets/img/ic-jusride.png";
 import appLogo2 from "../assets/img/ic-moneymate.png";
 import appLogo3 from "../assets/img/ic-youcallme.png";
+import justBuyCyclesLogo from "../assets/img/ic-justbuycycles.png";
+import chooseMyBicycleLogo from "../assets/img/ic-choosemybicycle.png";
 const appLogo4 = "/favicon.png";
 
 /**
@@ -19,7 +21,7 @@ const PROJECTS = [
     shortDescription:
       "A production-grade Android application for cyclists with features including vehicle maintenance, ride planning, group rides, and community-focused functionality.",
     fullDescription:
-      "Jus Ride is a comprehensive Android application for cyclists. Maintained and scaled this production-grade app, which features vehicle maintenance, ride planning, group rides, accessories, rewards, and a community focus. Built with Kotlin, XML, and MVVM architecture, the app integrates various SDKs and services for a rich user experience.",
+      "Jus Ride is a comprehensive Android application for cyclists with 1,000+ downloads on Google Play. Maintained and scaled this production-grade app, which features vehicle maintenance, ride planning, group rides, accessories, rewards, and a community focus. Built with Kotlin, XML, and MVVM architecture, the app integrates various SDKs and services for a rich user experience.",
     tags: ["Kotlin", "XML", "MVVM", "Room Database", "Retrofit", "OkHttp", "Firebase", "Ola Maps", "PayU", "ML Kit OCR", "MoEngage"],
     features: [
       "Core Development: Developed and maintained Android features using Kotlin, XML, MVVM architecture, and Room Database.",
@@ -68,6 +70,82 @@ const PROJECTS = [
     apkLink: {
       url: "https://github.com/yousufbuhari/moneymate/releases/tag/v1.0.0",
       label: "Download APK",
+    },
+  },
+  {
+    id: 5,
+    logo: justBuyCyclesLogo,
+    title: "JustBuyCycles (Shopify)",
+    tagline: "Shopify Online Store 2.0 storefront, custom templates & automated theme CI/CD",
+    shortDescription:
+      "Shopify Online Store 2.0 storefront featuring custom premium-bike & e-bicycle templates, synced discount badges, frame-size/price filters, Judge.me reviews, and Bitbucket Pipelines deploys.",
+    fullDescription:
+      "Built and maintained Shopify Online Store 2.0 features for JustBuyCycles (shopify-jbc-live). Developed custom Liquid sections and JSON templates for premium bikes, e-bicycles, tabbed product pages, and comparison views, synchronized collection-to-product discount badges, implemented frame-size/price/in-stock filters, added cart coupon & payment controls, and automated live theme deployments via Shopify CLI and Bitbucket Pipelines.",
+    tags: [
+      "Shopify Online Store 2.0",
+      "Liquid",
+      "JSON Templates",
+      "Metafields",
+      "JavaScript (ES6)",
+      "HTML5",
+      "CSS3",
+      "Judge.me",
+      "Shopify CLI",
+      "Bitbucket Pipelines",
+    ],
+    features: [
+      "Custom Templates & Tech Specs: Built and optimized premium-bike, e-bicycle, tabbed-product, and comparison templates with dedicated tech-spec imagery, modular Liquid sections, and clickable homepage category cards.",
+      "Collection Filtering & Pricing Sync: Synchronized discount percentage badges between collection and product pages, implemented frame-size filter grouping, conditional price filters, and enforced in-stock filtering for ad landing routes.",
+      "Promotions & Reviews: Converted homepage deal popups into configurable Online Store 2.0 sections, integrated Judge.me ratings/reviews, and built customer review modals and offer highlights.",
+      "Cart, Pincode & Payment Rules: Added in-cart discount coupon handling (including no_discount validation), payment dropdown controls, empty pincode validation fixes, and AMC shipping error UI.",
+      "Automated Theme CI/CD: Configured Bitbucket Pipelines (Node 20 + @shopify/cli) to push live theme updates on main branch merges.",
+    ],
+    challenges: [
+      "Badge & Filter Accuracy: Synchronizing dynamic discount percentages across collection cards and product pages while ensuring in-stock and conditional price filters loaded reliably.",
+      "Validation & Theme Conflict Resolution: Fixing empty pincode edge cases, resolving live theme editor pull conflicts, and keeping mobile deal popups compact without hurting UX.",
+    ],
+    link: {
+      type: "website",
+      url: "https://justbuycycles.com/",
+      label: "View Storefront",
+    },
+  },
+  {
+    id: 6,
+    logo: chooseMyBicycleLogo,
+    title: "ChooseMyBicycle (Shopify)",
+    tagline: "Shopify Online Store 2.0 storefront, cross-store migration & Safari fixes",
+    shortDescription:
+      "Shopify Online Store 2.0 storefront with /serviceathome cross-store migration, pre-order & coupon rules, Safari Flickity/variant fixes, Judge.me reviews, and Bitbucket Pipelines deploys.",
+    fullDescription:
+      "Developed and migrated Shopify Online Store 2.0 storefront experiences for ChooseMyBicycle (shopify-cmb-live). Migrated the /serviceathome storefront pages and templates into the primary CMB store, engineered pre-order shipping and cart coupon/payment controls, resolved cross-browser Safari Flickity and product-variant bugs, integrated Judge.me reviews, and automated live theme deployments with Bitbucket Pipelines.",
+    tags: [
+      "Shopify Online Store 2.0",
+      "Liquid",
+      "JSON Templates",
+      "Metafields",
+      "JavaScript (ES6)",
+      "HTML5",
+      "CSS3",
+      "Judge.me",
+      "Shopify CLI",
+      "Bitbucket Pipelines",
+    ],
+    features: [
+      "Cross-Store /serviceathome Migration: Migrated the /serviceathome pages, sections, and JSON templates from a separate Shopify store into the primary ChooseMyBicycle storefront.",
+      "Pre-Order, Coupon & Delivery Logic: Implemented pre-order shipping logic, in-cart discount coupon handling (no_discount support), payment dropdown options, and same-day delivery sub-header messaging.",
+      "Dynamic Storefront Sections: Built dynamic featured-product sections, frame-size filter grouping, Monsoon Sale price filters, and configurable Online Store 2.0 deal popups.",
+      "Reviews & Product UX: Integrated Judge.me ratings/reviews, customer review modals/accordions, offer highlights, and refined desktop nav hover delays and sidebar filter behavior.",
+      "Automated Theme CI/CD: Configured Bitbucket Pipelines (Node 20 + @shopify/cli) to deploy live Shopify theme updates directly from main.",
+    ],
+    challenges: [
+      "Safari Cross-Browser Debugging: Fixing Safari-specific Flickity slider white-space/lag rendering bugs, product form initialization failures, and color-swatch preview image updates.",
+      "Cross-Store Template Migration: Migrating /serviceathome templates and section dependencies cleanly between Shopify stores while resolving live theme pull conflicts.",
+    ],
+    link: {
+      type: "website",
+      url: "https://choosemybicycle.com/",
+      label: "View Storefront",
     },
   },
   {

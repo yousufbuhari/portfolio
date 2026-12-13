@@ -10,17 +10,41 @@ const EXPERIENCES = [
       bg: "bg-violet-100 dark:bg-violet-900",
       text: "text-violet-600 dark:text-violet-300"
     },
-    tech: ["Kotlin", "XML", "Jetpack Compose", "MVVM", "Retrofit", "Room DB", "Firebase", "JUnit", "Espresso"],
+    tech: ["Kotlin", "XML", "Jetpack Compose", "MVVM", "Retrofit", "OkHttp", "Room DB", "Firebase", "JUnit", "Espresso"],
     descriptions: [
-      "Developed and managed Android apps using Kotlin and Java.",
-      "Designed modern UIs with XML, Jetpack Compose, and Material 3 Design principles.",
-      "Built scalable MVVM architectures with Room Database for offline data caching and performance.",
-      "Integrated RESTful APIs using Retrofit for secure and seamless backend communication.",
-      "Added Firebase features: authentication, analytics, crashlytics, push notifications, and social logins.",
-      "Implemented location features with Ola Maps SDK, PayU for payments, and OCR for document scanning.",
-      "Improved app performance, memory efficiency, and compatibility across Android versions.",
-      "Successfully launched and maintained production apps on Google Play Store.",
+      "Developed and maintained scalable Android applications using Kotlin, XML, and Jetpack Compose in production.",
+      "Designed MVVM architecture and modular components, improving code maintainability and scalability.",
+      "Integrated REST APIs using Retrofit and OkHttp, improving network efficiency and responsiveness.",
+      "Optimized performance by identifying bottlenecks, reducing UI lag, and improving load times.",
+      "Reduced application crashes and resolved production issues through debugging, log analysis, and edge-case handling.",
+      "Built reusable UI components using Kotlin, XML, and Jetpack Compose, enhancing consistency and user experience.",
+      "Integrated push notifications using Firebase Cloud Messaging, handling runtime permissions, notification payloads, and badge/state updates.",
+      "Integrated third-party SDKs including Ola Maps, PayU payments, MoEngage, and ML Kit (OCR).",
+      "Enabled deep linking to route users directly to specific in-app screens from external sources.",
+      "Integrated Firebase Crashlytics and Firebase Analytics for crash reporting, user tracking, and stability monitoring.",
     ],
+    additionalResponsibilities: {
+      title: "Additional Responsibilities – Web & Shopify E-Commerce",
+      tech: [
+        "Shopify Online Store 2.0",
+        "Liquid",
+        "JSON Templates",
+        "Metafields",
+        "Shopify CLI",
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "JavaScript (ES6)",
+        "Axios",
+        "Bitbucket Pipelines",
+      ],
+      descriptions: [
+        "Built custom Shopify Online Store 2.0 templates, reusable Liquid sections, metafield-driven carousels, and dynamic collection filtering/sorting using JSON templates, HTML5, CSS3, and JavaScript (ES6).",
+        "Implemented cart and checkout-entry rules (coupon eligibility, pre-order logic), integrated Shopify apps (Judge.me), migrated cross-store templates, and automated deployments via Shopify CLI and Bitbucket Pipelines.",
+        "Built responsive React web applications using JavaScript (ES6), Vite, Tailwind CSS, HTML5, and CSS3.",
+        "Integrated REST APIs via Axios alongside interactive features (such as QR code scanning) and optimized SEO and social sharing metadata.",
+      ],
+    },
   },
 ];
 
@@ -70,6 +94,33 @@ const ExperienceEntry = ({ item }) => {
             </li>
           ))}
         </ul>
+
+        {item.additionalResponsibilities && (
+          <div className="mt-6 pt-5 border-t border-border dark:border-dark-border">
+            <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-2.5">
+              {item.additionalResponsibilities.title}
+            </h4>
+
+            {item.additionalResponsibilities.tech && (
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {item.additionalResponsibilities.tech.map((t) => (
+                  <span key={t} className="text-xs px-2 py-0.5 rounded bg-border dark:bg-dark-border text-slate-700 dark:text-dark-text-secondary font-medium">
+                    {t}
+                  </span>
+                ))}
+              </div>
+            )}
+
+            <ul className="space-y-1.5 text-sm text-slate-700 dark:text-dark-text-secondary leading-relaxed">
+              {item.additionalResponsibilities.descriptions.map((desc, i) => (
+                <li key={i} className="flex items-start gap-2">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 flex-shrink-0" />
+                  {desc}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </div>
   );

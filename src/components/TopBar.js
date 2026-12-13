@@ -101,7 +101,7 @@ export const TopBar = ({ onMenuToggle, onNavClick, theme, onToggleTheme }) => {
           </svg>
         </a>
         <a
-          href="https://drive.google.com/file/d/1Upt5aMq5UM30MR1wSaZwdh4-6PkGQhqg/view?usp=sharing"
+          href="https://drive.google.com/file/d/1IVqPzTmsnx4_gAb1_lXOv-8jgcsc-ejq/view?usp=sharing"
           target="_blank" rel="noopener noreferrer"
           className="px-3 py-1.5 text-sm text-text-secondary dark:text-dark-text-secondary hover:bg-border dark:hover:bg-dark-border rounded transition-colors flex items-center gap-1"
         >

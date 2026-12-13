@@ -12,38 +12,89 @@ import icJetpack from "../assets/img/ic-jetpack.png";
 import icReact from "../assets/img/ic-react.png";
 import icVite from "../assets/img/ic-vite.png";
 import icTailwind from "../assets/img/ic-tailwind-css.png";
+import icLiquid from "../assets/img/ic-liquid.svg";
 
-// Tools
+// E-Commerce & Tools
+import icShopify from "../assets/img/ic-shopify.svg";
 import icAndroid from "../assets/img/ic-android-studio.png";
 import icGit from "../assets/img/ic-git.png";
+import icBitbucket from "../assets/img/ic-bitbucket.svg";
 import icPostman from "../assets/img/ic-postman.png";
 import icAntigravity from "../assets/img/ic-antigravity.png";
 import icFirebase from "../assets/img/ic-firebase.png";
 import icVsCode from "../assets/img/ic-vscode.png";
 import icNetlify from "../assets/img/ic-netlify.png";
 
-const LANGUAGES = [
-  { name: "Kotlin", icon: icKotlin },
-  { name: "Java", icon: icJava },
-  { name: "XML", icon: icXML, className: "scale-125" },
-  { name: "Jetpack Compose", icon: icJetpack },
-  { name: "JavaScript", icon: icJavascript },
-  { name: "HTML5", icon: icHtml },
-  { name: "CSS3", icon: icCss },
-  { name: "React 19", icon: icReact },
-  { name: "Vite", icon: icVite },
-  { name: "Tailwind CSS", icon: icTailwind },
+const SKILL_GROUPS = [
+  {
+    label: "Languages & Frameworks",
+    items: [
+      { name: "Kotlin", icon: icKotlin },
+      { name: "Java", icon: icJava },
+      { name: "XML", icon: icXML, className: "scale-125" },
+      { name: "Jetpack Compose", icon: icJetpack },
+      { name: "JavaScript (ES6)", icon: icJavascript },
+      { name: "HTML5", icon: icHtml },
+      { name: "CSS3", icon: icCss },
+      { name: "React 19", icon: icReact },
+      { name: "Vite", icon: icVite },
+      { name: "Tailwind CSS", icon: icTailwind },
+      { name: "Liquid", icon: icLiquid },
+    ],
+  },
+  {
+    label: "E-Commerce (Shopify)",
+    items: [
+      { name: "Shopify Online Store 2.0", icon: icShopify },
+      { name: "Shopify Templates", icon: icShopify  },
+      { name: "Shopify Apps", icon: icShopify },
+      { name: "Shopify CLI", icon: icShopify },
+    ],
+  },
+  {
+    label: "Tools",
+    items: [
+      { name: "Android Studio", icon: icAndroid },
+      { name: "Git", icon: icGit },
+      { name: "Bitbucket", icon: icBitbucket },
+      { name: "Bitbucket Pipelines", icon: icBitbucket },
+      { name: "Postman", icon: icPostman },
+      { name: "Firebase", icon: icFirebase },
+      { name: "VS Code", icon: icVsCode },
+      { name: "Antigravity", icon: icAntigravity },
+      { name: "Netlify", icon: icNetlify, className: "scale-150" },
+    ],
+  },
 ];
 
-const TOOLS = [
-  { name: "Android Studio", icon: icAndroid },
-  { name: "Git", icon: icGit },
-  { name: "Postman", icon: icPostman },
-  { name: "Firebase", icon: icFirebase },
-  { name: "VS Code", icon: icVsCode },
-  { name: "Antigravity", icon: icAntigravity },
-  { name: "Netlify", icon: icNetlify, className: "scale-150" },
-];
+const SkillGroup = ({ label, items }) => (
+  <div>
+    <p className="text-base font-semibold text-slate-500 dark:text-dark-text-muted tracking-tight mb-3">
+      {label}
+    </p>
+    <div className="flex flex-wrap gap-2.5">
+      {items.map(({ name, icon, className }) => (
+        <div
+          key={name}
+          className="skill-chip flex items-center gap-2.5 px-4 py-2.5 rounded-xl
+            bg-bg-card dark:bg-dark-card
+            border border-border dark:border-dark-border
+            text-slate-800 dark:text-slate-200 text-sm font-medium
+            select-none cursor-default"
+        >
+          {icon && (
+            <img
+              src={icon}
+              alt={name}
+              className={`w-4 h-4 object-contain flex-shrink-0 ${className || ""}`}
+            />
+          )}
+          {name}
+        </div>
+      ))}
+    </div>
+  </div>
+);
 
 export const Skills = ({ sections, onNavClick }) => {
   const { ref, isVisible } = useInView();
@@ -57,59 +108,9 @@ export const Skills = ({ sections, onNavClick }) => {
       onNavClick={onNavClick}
     >
       <div ref={ref} className={`reveal ${isVisible ? "visible" : ""} space-y-8 w-full`}>
-        <div>
-          <p className="text-base font-semibold text-slate-500 dark:text-dark-text-muted tracking-tight mb-3">
-            Languages & Frameworks
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            {LANGUAGES.map(({ name, icon, className }) => (
-              <div
-                key={name}
-                className="skill-chip flex items-center gap-2.5 px-4 py-2.5 rounded-xl
-                  bg-bg-card dark:bg-dark-card
-                  border border-border dark:border-dark-border
-                  text-slate-800 dark:text-slate-200 text-sm font-medium
-                  select-none cursor-default"
-              >
-                {icon && (
-                  <img
-                    src={icon}
-                    alt={name}
-                    className={`w-4 h-4 object-contain flex-shrink-0 ${className || ""}`}
-                  />
-                )}
-                {name}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div>
-          <p className="text-base font-semibold text-slate-500 dark:text-dark-text-muted tracking-tight mb-3">
-            Tools
-          </p>
-          <div className="flex flex-wrap gap-2.5">
-            {TOOLS.map(({ name, icon, className }) => (
-              <div
-                key={name}
-                className="skill-chip flex items-center gap-2.5 px-4 py-2.5 rounded-xl
-                  bg-bg-card dark:bg-dark-card
-                  border border-border dark:border-dark-border
-                  text-slate-800 dark:text-slate-200 text-sm font-medium
-                  select-none cursor-default"
-              >
-                {icon && (
-                  <img
-                    src={icon}
-                    alt={name}
-                    className={`w-4 h-4 object-contain flex-shrink-0 ${className || ""}`}
-                  />
-                )}
-                {name}
-              </div>
-            ))}
-          </div>
-        </div>
+        {SKILL_GROUPS.map((group) => (
+          <SkillGroup key={group.label} label={group.label} items={group.items} />
+        ))}
       </div>
     </SectionShell>
   );

@@ -20,7 +20,7 @@ export const AboutMe = ({ sections, onNavClick }) => {
     >
       <div ref={ref} className={`reveal ${isVisible ? "visible" : ""} space-y-6 w-full max-w-4xl`}>
         <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
-          Hey there! I'm <strong className="text-slate-900 dark:text-slate-100 font-semibold">Yousuf Buhari K M</strong> — an Android & Web Developer who builds high-performance mobile applications and responsive web experiences that don't make users want to throw their phones across the room.
+          Hey there! I'm <strong className="text-slate-900 dark:text-slate-100 font-semibold">Yousuf Buhari K M</strong> — an Android Developer who builds high-performance mobile applications, responsive web experiences, and custom Shopify storefronts that don't make users want to throw their devices across the room.
         </p>
 
         <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
@@ -35,11 +35,11 @@ export const AboutMe = ({ sections, onNavClick }) => {
         </div>
 
         <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
-          For over two years, I've been crafting production-grade Android apps using <span className="font-semibold text-slate-900 dark:text-slate-100">Kotlin</span>, <span className="font-semibold text-slate-900 dark:text-slate-100">Jetpack Compose</span>, and <span className="font-semibold text-slate-900 dark:text-slate-100">MVVM architecture</span>. From optimizing real-time location services to building rock-solid backend integrations, I focus on clean code and smooth UI performance.
+          For nearly three years, I've been crafting production-grade Android apps using <span className="font-semibold text-slate-900 dark:text-slate-100">Kotlin</span>, <span className="font-semibold text-slate-900 dark:text-slate-100">Jetpack Compose</span>, and <span className="font-semibold text-slate-900 dark:text-slate-100">MVVM architecture</span>. From optimizing real-time location services to building rock-solid backend integrations, I focus on clean code and smooth UI performance.
         </p>
 
         <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed">
-          Recently, I've expanded into frontend web development with <span className="font-semibold text-slate-900 dark:text-slate-100">React 19</span>, <span className="font-semibold text-slate-900 dark:text-slate-100">Vite</span>, and <span className="font-semibold text-slate-900 dark:text-slate-100">Tailwind CSS</span>. Whether targeting Android or the browser, my goal remains the same: build fast, intuitive, and reliable software that solves real problems.
+          Alongside mobile development, I build responsive web applications with <span className="font-semibold text-slate-900 dark:text-slate-100">React 19</span>, <span className="font-semibold text-slate-900 dark:text-slate-100">Vite</span>, and <span className="font-semibold text-slate-900 dark:text-slate-100">Tailwind CSS</span>, as well as custom <span className="font-semibold text-slate-900 dark:text-slate-100">Shopify Online Store 2.0</span> storefronts powered by <span className="font-semibold text-slate-900 dark:text-slate-100">Liquid</span>, metafields, and automated theme deployments. Whether targeting Android, the browser, or an online storefront, my goal remains the same: build fast, intuitive, and reliable software that solves real problems.
         </p>
       </div>
     </SectionShell>
